@@ -1,0 +1,71 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-clickup"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "ClickUp tasks subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-clickup"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "subject/create",
+  "subject/update",
+  "subject/status",
+  "clickup.task/list",
+  "clickup.task/get",
+  "clickup.task/schema",
+  "clickup.task/create",
+  "clickup.task/update",
+  "clickup.task/status",
+  "health/check",
+]
+subject_kinds = ["clickup.task"]
+
+[[env]]
+key = "CLICKUP_TOKEN"
+description = "ClickUp API token."
+required = true
+sensitive = true
+
+[[env]]
+key = "CLICKUP_LIST_ID"
+description = "Default ClickUp list id used for list and create calls."
+required = true
+
+[[env]]
+key = "CLICKUP_BASE_URL"
+description = "ClickUp API base URL. Defaults to 'https://api.clickup.com/api/v2'."
+required = false
+
+[[env]]
+key = "CLICKUP_READY_STATUS"
+description = "Native ClickUp status name for Animus ready."
+required = false
+
+[[env]]
+key = "CLICKUP_IN_PROGRESS_STATUS"
+description = "Native ClickUp status name for Animus in-progress."
+required = false
+
+[[env]]
+key = "CLICKUP_BLOCKED_STATUS"
+description = "Native ClickUp status name for Animus blocked."
+required = false
+
+[[env]]
+key = "CLICKUP_DONE_STATUS"
+description = "Native ClickUp status name for Animus done."
+required = false
+
+[[env]]
+key = "CLICKUP_CANCELLED_STATUS"
+description = "Native ClickUp status name for Animus cancelled."
+required = false
